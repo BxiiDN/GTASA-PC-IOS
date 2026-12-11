@@ -107,7 +107,6 @@ final class GameSession: NSObject, ObservableObject, MTKViewDelegate {
     private var lastQuads: [NDQuad] = []
     private let settings = AppSettings.shared
     private weak var view: MTKView?
-    private var lifecycle: [NSObjectProtocol] = []
     static let tickRate = 60.0
 
     init(entry: GameEntry) {
@@ -126,23 +125,21 @@ final class GameSession: NSObject, ObservableObject, MTKViewDelegate {
         }
         audio.volume = Float(settings.volume)
         let nc = NotificationCenter.default
-        lifecycle.append(nc.addObserver(forName: UIApplication.willResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
-            self?.setPaused(true, reason: "app inactive")
-        })
-        lifecycle.append(nc.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in
-            self?.audio.pause()
-            self?.autosave()
-        })
-        lifecycle.append(nc.addObserver(forName: UIApplication.didReceiveMemoryWarningNotification, object: nil, queue: .main) { _ in
-            logWarn("engine", "memory warning; footprint \(ByteCountFormatter.string(Diagnostics.footprintBytes))")
-        })
-        lifecycle.append(nc.addObserver(forName: ProcessInfo.thermalStateDidChangeNotification, object: nil, queue: .main) { _ in
-            logInfo("engine", "thermal state: \(Diagnostics.thermal)")
-        })
+        nc.addObserver(self, selector: #selector(willResignActive), name: UIApplication.willResignActiveNotification, object: nil)
+        nc.addObserver(self, selector: #selector(didEnterBackground), name: UIApplication.didEnterBackgroundNotification, object: nil)
+        nc.addObserver(self, selector: #selector(memoryWarning), name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
+        nc.addObserver(self, selector: #selector(thermalChanged), name: ProcessInfo.thermalStateDidChangeNotification, object: nil)
         logInfo("engine", "session start \(entry.id)")
     }
 
-    deinit { lifecycle.forEach(NotificationCenter.default.removeObserver) }
+    deinit { NotificationCenter.default.removeObserver(self) }
+
+    @objc private func willResignActive() { setPaused(true, reason: "app inactive") }
+    @objc private func didEnterBackground() { audio.pause(); autosave() }
+    @objc private func memoryWarning() {
+        logWarn("engine", "memory warning; footprint \(ByteCountFormatter.string(Diagnostics.footprintBytes))")
+    }
+    @objc private func thermalChanged() { logInfo("engine", "thermal state: \(Diagnostics.thermal)") }
 
     func attach(_ v: MTKView) {
         view = v

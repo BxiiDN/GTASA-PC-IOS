@@ -3,7 +3,7 @@ import os
 
 /// Small real-time synthesizer driven by engine event bits. AVAudioEngine +
 /// AVAudioSourceNode; handles interruptions, route changes and background.
-final class AudioEngine {
+final class AudioEngine: NSObject {
     private struct Voice {
         var phase: Float = 0
         var freq: Float = 440
@@ -18,11 +18,11 @@ final class AudioEngine {
     private let lock = OSAllocatedUnfairLock(initialState: [Voice]())
     private var rng: UInt32 = 0x1234567
     private var sampleRate: Float = 48000
-    private var observers: [NSObjectProtocol] = []
     private(set) var running = false
     var volume: Float = 0.8 { didSet { engine.mainMixerNode.outputVolume = volume } }
 
-    init() {
+    override init() {
+        super.init()
         let session = AVAudioSession.sharedInstance()
         do {
             try session.setCategory(.ambient, mode: .default, options: [.mixWithOthers])
@@ -44,24 +44,31 @@ final class AudioEngine {
         engine.connect(node, to: engine.mainMixerNode, format: mono)
 
         let nc = NotificationCenter.default
-        observers.append(nc.addObserver(forName: AVAudioSession.interruptionNotification, object: session, queue: .main) { [weak self] n in
-            guard let raw = n.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
-                  let type = AVAudioSession.InterruptionType(rawValue: raw) else { return }
-            logInfo("audio", "interruption \(type == .began ? "began" : "ended")")
-            if type == .ended { self?.start() }
-        })
-        observers.append(nc.addObserver(forName: AVAudioSession.routeChangeNotification, object: session, queue: .main) { [weak self] _ in
-            logInfo("audio", "route changed: \(session.currentRoute.outputs.map(\.portName).joined(separator: ", "))")
-            if self?.running == true && self?.engine.isRunning == false { self?.start() }
-        })
-        observers.append(nc.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in
-            logInfo("audio", "engine configuration changed; restarting")
-            if self?.running == true { self?.start() }
-        })
+        nc.addObserver(self, selector: #selector(interruption(_:)), name: AVAudioSession.interruptionNotification, object: session)
+        nc.addObserver(self, selector: #selector(routeChanged(_:)), name: AVAudioSession.routeChangeNotification, object: session)
+        nc.addObserver(self, selector: #selector(configurationChanged(_:)), name: .AVAudioEngineConfigurationChange, object: engine)
+    }
+
+    @objc private func interruption(_ n: Notification) {
+        guard let raw = n.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+              let type = AVAudioSession.InterruptionType(rawValue: raw) else { return }
+        logInfo("audio", "interruption \(type == .began ? "began" : "ended")")
+        if type == .ended { DispatchQueue.main.async { self.start() } }
+    }
+
+    @objc private func routeChanged(_ n: Notification) {
+        let outputs = AVAudioSession.sharedInstance().currentRoute.outputs.map(\.portName).joined(separator: ", ")
+        logInfo("audio", "route changed: \(outputs)")
+        DispatchQueue.main.async { if self.running && !self.engine.isRunning { self.start() } }
+    }
+
+    @objc private func configurationChanged(_ n: Notification) {
+        logInfo("audio", "engine configuration changed; restarting")
+        DispatchQueue.main.async { if self.running { self.start() } }
     }
 
     deinit {
-        observers.forEach(NotificationCenter.default.removeObserver)
+        NotificationCenter.default.removeObserver(self)
         engine.stop()
     }
 
@@ -89,13 +96,14 @@ final class AudioEngine {
     /// Event bits from the Neon Drift module: 1 shot, 2 hit, 4 crash, 8 game over.
     func play(events: UInt32) {
         guard events != 0 else { return }
-        var add: [Voice] = []
+        var pending: [Voice] = []
         let sr = sampleRate
-        if events & 1 != 0 { add.append(Voice(freq: 1320, sweep: pow(0.5, 1 / (0.08 * sr)), amp: 0.18, decay: pow(0.001, 1 / (0.09 * sr)))) }
-        if events & 2 != 0 { add.append(Voice(freq: 0, amp: 0.30, decay: pow(0.001, 1 / (0.18 * sr)), noise: true)) }
-        if events & 4 != 0 { add.append(Voice(freq: 180, sweep: pow(0.4, 1 / (0.35 * sr)), amp: 0.40, decay: pow(0.001, 1 / (0.4 * sr)))) }
-        if events & 8 != 0 { add.append(Voice(freq: 520, sweep: pow(0.25, 1 / (1.2 * sr)), amp: 0.30, decay: pow(0.001, 1 / (1.3 * sr)))) }
-        lock.withLock { voices in
+        if events & 1 != 0 { pending.append(Voice(freq: 1320, sweep: pow(0.5, 1 / (0.08 * sr)), amp: 0.18, decay: pow(0.001, 1 / (0.09 * sr)))) }
+        if events & 2 != 0 { pending.append(Voice(freq: 0, amp: 0.30, decay: pow(0.001, 1 / (0.18 * sr)), noise: true)) }
+        if events & 4 != 0 { pending.append(Voice(freq: 180, sweep: pow(0.4, 1 / (0.35 * sr)), amp: 0.40, decay: pow(0.001, 1 / (0.4 * sr)))) }
+        if events & 8 != 0 { pending.append(Voice(freq: 520, sweep: pow(0.25, 1 / (1.2 * sr)), amp: 0.30, decay: pow(0.001, 1 / (1.3 * sr)))) }
+        let add = pending
+        lock.withLockUnchecked { voices in
             voices.append(contentsOf: add)
             if voices.count > 16 { voices.removeFirst(voices.count - 16) }
         }
@@ -104,7 +112,7 @@ final class AudioEngine {
     private func render(_ out: UnsafeMutablePointer<Float>, _ n: Int) {
         for i in 0..<n { out[i] = 0 }
         let sr = sampleRate
-        lock.withLock { voices in
+        lock.withLockUnchecked { voices in
             for v in voices.indices {
                 var voice = voices[v]
                 for i in 0..<n {

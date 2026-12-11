@@ -5,7 +5,7 @@ import UIKit
 /// Merges touch, Bluetooth gamepads (MFi, Xbox, DualShock/DualSense via
 /// GameController) and hardware keyboards into one input snapshot that the
 /// engine polls once per fixed tick.
-final class InputHub: ObservableObject {
+final class InputHub: NSObject, ObservableObject {
     struct Snapshot {
         var stickX: Float = 0   // -1...1
         var stickY: Float = 0   // -1...1 (down is positive, like screen space)
@@ -23,31 +23,31 @@ final class InputHub: ObservableObject {
     var touchRestart = false
 
     private var pauseLatch = false
-    private var observers: [NSObjectProtocol] = []
     private let settings = AppSettings.shared
 
-    init() {
+    override init() {
+        super.init()
         let nc = NotificationCenter.default
-        observers.append(nc.addObserver(forName: .GCControllerDidConnect, object: nil, queue: .main) { [weak self] n in
-            self?.attach(n.object as? GCController)
-        })
-        observers.append(nc.addObserver(forName: .GCControllerDidDisconnect, object: nil, queue: .main) { [weak self] _ in
-            self?.attach(GCController.controllers().first)
-        })
-        observers.append(nc.addObserver(forName: .GCKeyboardDidConnect, object: nil, queue: .main) { [weak self] _ in
-            self?.keyboardConnected = true
-        })
-        observers.append(nc.addObserver(forName: .GCKeyboardDidDisconnect, object: nil, queue: .main) { [weak self] _ in
-            self?.keyboardConnected = GCKeyboard.coalesced != nil
-        })
-        attach(GCController.controllers().first)
+        nc.addObserver(self, selector: #selector(controllersChanged), name: .GCControllerDidConnect, object: nil)
+        nc.addObserver(self, selector: #selector(controllersChanged), name: .GCControllerDidDisconnect, object: nil)
+        nc.addObserver(self, selector: #selector(keyboardsChanged), name: .GCKeyboardDidConnect, object: nil)
+        nc.addObserver(self, selector: #selector(keyboardsChanged), name: .GCKeyboardDidDisconnect, object: nil)
+        attach(GCController.controllers().first { $0.extendedGamepad != nil })
         keyboardConnected = GCKeyboard.coalesced != nil
         GCController.startWirelessControllerDiscovery(completionHandler: nil)
     }
 
     deinit {
         GCController.stopWirelessControllerDiscovery()
-        observers.forEach(NotificationCenter.default.removeObserver)
+        NotificationCenter.default.removeObserver(self)
+    }
+
+    @objc private func controllersChanged() {
+        DispatchQueue.main.async { self.attach(GCController.controllers().first { $0.extendedGamepad != nil }) }
+    }
+
+    @objc private func keyboardsChanged() {
+        DispatchQueue.main.async { self.keyboardConnected = GCKeyboard.coalesced != nil }
     }
 
     private func attach(_ c: GCController?) {

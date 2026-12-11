@@ -49,7 +49,7 @@ enum Storage {
     }
 }
 
-struct InstallRecord: Codable {
+struct InstallRecord: Codable, Sendable {
     var importedAt: Date
     var sourceName: String
     var files: Int

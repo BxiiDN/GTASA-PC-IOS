@@ -1,7 +1,12 @@
 import Foundation
 
 /// Bundled description of the data a title expects (see tools/gtasa/gtasa_data.json).
-struct DataSpec: Decodable {
+struct ImportProgress: Sendable {
+    let fraction: Double   // < 0 means verifying
+    let detail: String
+}
+
+struct DataSpec: Decodable, Sendable {
     let id: String
     let title: String
     let note: String
@@ -61,41 +66,50 @@ final class ImportJob: ObservableObject {
 
     var isRunning: Bool { [.scanning, .copying, .finishing].contains(phase) }
 
-    func cancel() { task?.cancel() }
+    func cancel() { work?.cancel() }
+
+    private var work: Task<Result<InstallRecord, Error>, Never>?
 
     func start(folder: URL, completion: @escaping (Bool) -> Void) {
         guard !isRunning else { return }
         phase = .scanning; progress = 0; detail = "Memindai \(folder.lastPathComponent)…"
         let gameId = self.gameId, spec = self.spec
-        task = Task.detached(priority: .userInitiated) { [weak self] in
-            let result = Result { try ImportJob.run(folder: folder, gameId: gameId, spec: spec) { p, d in
-                Task { @MainActor in
-                    self?.phase = p < 0 ? .finishing : .copying
-                    if p >= 0 { self?.progress = p }
-                    self?.detail = d
-                }
+        let (stream, sink) = AsyncStream.makeStream(of: ImportProgress.self, bufferingPolicy: .bufferingNewest(1))
+        let work = Task.detached(priority: .userInitiated) { () -> Result<InstallRecord, Error> in
+            defer { sink.finish() }
+            return Result { try ImportJob.run(folder: folder, gameId: gameId, spec: spec) { p, d in
+                sink.yield(ImportProgress(fraction: p, detail: d))
             } }
-            await MainActor.run {
-                switch result {
-                case .success(let rec):
-                    self?.phase = .done
-                    self?.progress = 1
-                    self?.detail = "\(rec.files) file, \(ByteCountFormatter.string(rec.bytes))" +
-                        (rec.skippedExecutables.isEmpty ? "" : " · \(rec.skippedExecutables.count) file executable dilewati")
-                    logInfo("import", "\(gameId): imported \(rec.files) files (\(rec.bytes) bytes), skipped \(rec.skippedExecutables.count) executables")
-                    completion(true)
-                case .failure(let e):
-                    let msg = (e as? LocalizedError)?.errorDescription ?? e.localizedDescription
-                    self?.phase = .failed(msg)
-                    logError("import", "\(gameId): \(msg)")
-                    completion(false)
-                }
+        }
+        self.work = work
+        task = Task { [weak self] in
+            for await p in stream {
+                guard let self else { break }
+                self.phase = p.fraction < 0 ? .finishing : .copying
+                if p.fraction >= 0 { self.progress = p.fraction }
+                self.detail = p.detail
+            }
+            let result = await work.value
+            guard let self else { return }
+            switch result {
+            case .success(let rec):
+                self.phase = .done
+                self.progress = 1
+                self.detail = "\(rec.files) file, \(ByteCountFormatter.string(rec.bytes))" +
+                    (rec.skippedExecutables.isEmpty ? "" : " · \(rec.skippedExecutables.count) file executable dilewati")
+                logInfo("import", "\(gameId): imported \(rec.files) files (\(rec.bytes) bytes), skipped \(rec.skippedExecutables.count) executables")
+                completion(true)
+            case .failure(let e):
+                let msg = (e as? LocalizedError)?.errorDescription ?? e.localizedDescription
+                self.phase = .failed(msg)
+                logError("import", "\(gameId): \(msg)")
+                completion(false)
             }
         }
     }
 
     nonisolated static func run(folder: URL, gameId: String, spec: DataSpec,
-                                report: @escaping (Double, String) -> Void) throws -> InstallRecord {
+                                report: @escaping @Sendable (Double, String) -> Void) throws -> InstallRecord {
         let fm = FileManager.default
         guard folder.startAccessingSecurityScopedResource() else { throw ImportError.noAccess }
         defer { folder.stopAccessingSecurityScopedResource() }
