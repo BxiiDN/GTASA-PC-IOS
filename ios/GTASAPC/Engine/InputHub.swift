@@ -16,6 +16,8 @@ final class InputHub: NSObject, ObservableObject {
 
     @Published private(set) var controllerName: String?
     @Published private(set) var keyboardConnected = false
+    /// True once a connected pad actually produced input; touch controls hide only then.
+    @Published private(set) var gamepadInUse = false
 
     // touch state, written from the main thread by TouchControls
     var touchStick = CGVector.zero
@@ -62,7 +64,7 @@ final class InputHub: NSObject, ObservableObject {
         }
     }
 
-    var gamepadActive: Bool { controllerName != nil }
+    var gamepadActive: Bool { controllerName != nil && gamepadInUse }
 
     func consumePause() -> Bool {
         defer { pauseLatch = false }
@@ -91,7 +93,10 @@ final class InputHub: NSObject, ObservableObject {
             if dx != 0 || dy != 0 { x = Float(dx); y = Float(dy) }
             s.fire = s.fire || pad.buttonA.isPressed || pad.rightTrigger.value > 0.3
             s.restart = s.restart || pad.buttonX.isPressed || pad.buttonY.isPressed
+            let padActivity = abs(lx) > 0.3 || abs(ly) > 0.3 || dx != 0 || dy != 0 || pad.buttonA.isPressed
+            if padActivity && !gamepadInUse { gamepadInUse = true }
         }
+        if (touchStick != .zero || touchFire) && gamepadInUse { gamepadInUse = false }
         if let kb = GCKeyboard.coalesced?.keyboardInput {
             func down(_ k: GCKeyCode) -> Bool { kb.button(forKeyCode: k)?.isPressed ?? false }
             let kx: Float = (down(.keyD) || down(.rightArrow) ? 1 : 0) - (down(.keyA) || down(.leftArrow) ? 1 : 0)

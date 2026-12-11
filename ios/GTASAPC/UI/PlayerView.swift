@@ -30,9 +30,7 @@ struct PlayerView: View {
             Color.black.ignoresSafeArea()
             MetalHost(session: session).ignoresSafeArea()
             hud
-            if !(settings.hideTouchWithController && session.input.gamepadActive) {
-                TouchControls(input: session.input, onPause: { session.setPaused(true, reason: "touch") })
-            }
+            TouchLayer(input: session.input, onPause: { session.setPaused(true, reason: "touch") })
             if session.paused || session.fault != nil { pauseMenu }
         }
         .statusBarHidden()
@@ -112,6 +110,18 @@ struct PlayerView: View {
             .padding(20)
             .frame(maxWidth: 340)
             .background(Palette.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+    }
+}
+
+/// Observes InputHub so the overlay hides only while a gamepad is actually in use.
+private struct TouchLayer: View {
+    @ObservedObject var input: InputHub
+    @ObservedObject private var settings = AppSettings.shared
+    let onPause: () -> Void
+    var body: some View {
+        if !(settings.hideTouchWithController && input.gamepadActive) {
+            TouchControls(input: input, onPause: onPause)
         }
     }
 }

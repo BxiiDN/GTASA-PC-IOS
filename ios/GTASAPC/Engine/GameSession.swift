@@ -156,10 +156,19 @@ final class GameSession: NSObject, ObservableObject, MTKViewDelegate {
 
     func applySettings() {
         guard let v = view else { return }
-        v.preferredFramesPerSecond = settings.frameCap.rawValue
-        let scale = v.contentScaleFactor * CGFloat(max(0.5, min(1.0, settings.resolutionScale)))
-        let size = CGSize(width: max(1, v.bounds.width * scale), height: max(1, v.bounds.height * scale))
-        if v.drawableSize != size { v.drawableSize = size }
+        if v.preferredFramesPerSecond != settings.frameCap.rawValue {
+            v.preferredFramesPerSecond = settings.frameCap.rawValue
+        }
+        var screenScale = v.window?.screen.nativeScale ?? v.traitCollection.displayScale
+        if !screenScale.isFinite || screenScale <= 0 { screenScale = 2 }
+        let scale = screenScale * CGFloat(max(0.5, min(1.0, settings.resolutionScale)))
+        let w = v.bounds.width * scale, h = v.bounds.height * scale
+        guard w.isFinite, h.isFinite, w >= 1, h >= 1 else { return }
+        let size = CGSize(width: min(8192, w.rounded()), height: min(8192, h.rounded()))
+        if v.drawableSize != size {
+            v.drawableSize = size
+            logDebug("gpu", "drawable \(Int(size.width))x\(Int(size.height)) (scale \(screenScale))")
+        }
         audio.volume = Float(settings.volume)
     }
 
