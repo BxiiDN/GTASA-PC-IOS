@@ -96,11 +96,13 @@ final class GameSession: NSObject, ObservableObject, MTKViewDelegate {
     @Published var hud = NDStats()
     @Published var fault: String?
     @Published var perfLine = ""
+    @Published var debugLine = ""
 
     private var module: GameModule?
     private var renderer: Renderer?
     private let audio = AudioEngine()
     private var accumulator: Double = 0
+    private var ticks = 0
     private var lastTime: CFTimeInterval = 0
     private var startTime = CACurrentMediaTime()
     private var lastHud: CFTimeInterval = 0
@@ -235,6 +237,7 @@ final class GameSession: NSObject, ObservableObject, MTKViewDelegate {
                         }
                     }
                     accumulator -= 1 / GameSession.tickRate
+                    ticks += 1
                     steps += 1
                 }
                 if steps == 4 { accumulator = 0 }
@@ -251,9 +254,13 @@ final class GameSession: NSObject, ObservableObject, MTKViewDelegate {
             let s = stats.snapshot()
             let gpu = renderer?.gpuTimeMs ?? 0
             let line = String(format: "%.0f FPS · p95 %.1f ms · GPU %.1f ms · %@", s.fps, s.p95, gpu, Diagnostics.thermal)
+            let debug = String(format: "drawable %.0fx%.0f · bounds %.0fx%.0f · quads %d · ticks %d · pad %@",
+                               view.drawableSize.width, view.drawableSize.height, view.bounds.width, view.bounds.height,
+                               lastQuads.count, ticks, input.controllerName ?? "none")
             let h = module?.stats() ?? NDStats()
             DispatchQueue.main.async {
                 self.perfLine = line
+                self.debugLine = debug
                 self.hud = h
             }
         }

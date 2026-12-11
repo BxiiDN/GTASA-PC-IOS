@@ -52,6 +52,7 @@ struct PlayerView: View {
                 if settings.showFPS {
                     Text(session.perfLine)
                         .accessibilityIdentifier("perf")
+                        .accessibilityValue(session.debugLine)
                         .font(.caption2.monospaced())
                         .padding(.horizontal, 8).padding(.vertical, 4)
                         .background(.black.opacity(0.45), in: Capsule())

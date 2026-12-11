@@ -54,11 +54,18 @@ final class LauncherUITests: XCTestCase {
         let perf = app.staticTexts["perf"]
         let score = app.staticTexts["score"]
         notes.append("perf: \(perf.exists ? perf.label : "n/a")")
+        notes.append("debug: \(perf.exists ? (perf.value as? String ?? "") : "n/a")")
+        notes.append("touch controls present: \(app.buttons["pause"].exists)")
         notes.append("score after 8 s: \(score.exists ? score.label : "n/a")")
         XCTAssertFalse(app.staticTexts["fault"].exists, "translated module raised a guest fault")
         XCTAssertFalse(app.otherElements["fault"].exists)
         shot("04-fixture-gameplay")
-        app.buttons["pause"].tap()
+        if app.buttons["pause"].exists {
+            app.buttons["pause"].tap()
+        } else {
+            // touch overlay hidden (gamepad reported); open the pause menu the way a pad would not be possible here
+            XCTFail("touch controls missing: \(perf.exists ? (perf.value as? String ?? "") : "")")
+        }
         XCTAssertTrue(app.buttons["quit"].waitForExistence(timeout: 5))
         shot("05-pause-menu")
         app.buttons["quit"].tap()
