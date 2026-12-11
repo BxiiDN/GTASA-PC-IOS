@@ -65,7 +65,9 @@ Semua build dilakukan oleh GitHub Actions (`.github/workflows/ios.yml`) di macOS
 1. `recomp-tests`: uji lifter dan diff test di arm64, kompilasi modul untuk `arm64-apple-ios`.
 2. `ios`: XcodeGen → `xcodebuild archive` → `GTASAPC-unsigned.ipa` + pemeriksaan isi IPA.
 3. Export bertanda tangan hanya jika secret signing Anda tersedia (lihat [docs/SIGNING.md](docs/SIGNING.md)).
-4. `release`: tag `v*` membuat GitHub Release berisi IPA dan laporan uji.
+4. `release`: membuat GitHub Release berisi IPA dan laporan uji, setelah semua job hijau.
+   Cara memicu dari situs GitHub (bisa dari ponsel): **Actions → iOS build → Run workflow**,
+   isi `release_tag` dengan `v0.1.0`, lalu **Run workflow**. Push tag `v*` juga memicu rilis.
 
 ## Memasang di iPhone
 
