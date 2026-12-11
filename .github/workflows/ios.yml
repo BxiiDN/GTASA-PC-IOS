@@ -106,6 +106,51 @@ jobs:
         if: always()
         run: security delete-keychain "$RUNNER_TEMP/rx-signing.keychain-db" 2>/dev/null || true
 
+  simulator-ui-tests:
+    name: UI tests in iOS Simulator (evidence)
+    needs: recomp-tests
+    runs-on: macos-15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          command -v xcbeautify || brew install xcbeautify
+          cd ios && xcodegen generate
+      - name: Pick simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; c=[(r,x) for r,v in d.items() if 'iOS' in r for x in v if x['name'].startswith('iPhone')]; c.sort(key=lambda t:(t[0],'Pro' in t[1]['name'])); print(c[-1][1]['udid'])")
+          xcrun simctl list devices | grep "$UDID"
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+      - name: Run UI tests
+        run: |
+          set -o pipefail
+          xcodebuild test -project ios/GTASAPC.xcodeproj -scheme GTASAPC \
+            -destination "id=${{ steps.sim.outputs.udid }}" -resultBundlePath build/ui.xcresult \
+            CODE_SIGNING_ALLOWED=NO RX_GIT_COMMIT=${GITHUB_SHA::12} | xcbeautify
+      - name: Export screenshots and notes
+        if: always()
+        run: |
+          mkdir -p evidence
+          xcrun xcresulttool export attachments --path build/ui.xcresult --output-path evidence || true
+          xcrun simctl list devices | grep "${{ steps.sim.outputs.udid }}" > evidence/device.txt || true
+          ls -la evidence
+      - name: Publish evidence to ci-evidence branch
+        if: always() && github.event_name == 'push'
+        run: |
+          DEST="runs/${GITHUB_SHA::12}"
+          git fetch origin ci-evidence:ci-evidence 2>/dev/null || true
+          git worktree add -f /tmp/ev ci-evidence 2>/dev/null || (git worktree add -f --detach /tmp/ev && cd /tmp/ev && git checkout --orphan ci-evidence && git rm -rfq . )
+          mkdir -p "/tmp/ev/$DEST" && cp -R evidence/. "/tmp/ev/$DEST/"
+          cd /tmp/ev
+          echo "Simulator evidence from GitHub Actions. Not physical-device evidence." > README.md
+          git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "UI test evidence ${GITHUB_SHA::12}" || exit 0
+          git push origin ci-evidence
+
   release:
     name: GitHub Release
     if: startsWith(github.ref, 'refs/tags/v')

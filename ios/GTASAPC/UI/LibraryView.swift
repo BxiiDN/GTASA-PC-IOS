@@ -15,6 +15,7 @@ struct LibraryView: View {
                 ForEach(games) { g in
                     NavigationLink(value: g) { GameRow(entry: g) }
                         .buttonStyle(.plain)
+                        .accessibilityIdentifier("game-\(g.id)")
                 }
                 Text("Judul hanya bisa dimainkan jika modul terjemahan native-nya dikompilasi ke dalam aplikasi ini. File yang diimpor diperlakukan sebagai data, tidak pernah dijalankan.")
                     .font(.footnote)

@@ -68,8 +68,24 @@ targets:
         CODE_SIGN_STYLE: Automatic
         SUPPORTS_MACCATALYST: NO
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+  GTASAPCUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: GTASAPC
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.bxiidn.gtasapc.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        TEST_TARGET_NAME: GTASAPC
 schemes:
   GTASAPC:
     build:
       targets:
         GTASAPC: all
+    test:
+      targets:
+        - GTASAPCUITests

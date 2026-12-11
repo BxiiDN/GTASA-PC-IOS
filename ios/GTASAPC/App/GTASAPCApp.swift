@@ -8,7 +8,7 @@ struct GTASAPCApp: App {
     init() {
         logInfo("app", "launch \(Diagnostics.appVersion) on \(Diagnostics.modelIdentifier), \(UIDevice.current.systemName) \(UIDevice.current.systemVersion)")
         for id in Registry.all.map(\.id) {
-            try? Storage.ensure(Storage.savesDir(id))
+            _ = try? Storage.ensure(Storage.savesDir(id))
         }
     }
 

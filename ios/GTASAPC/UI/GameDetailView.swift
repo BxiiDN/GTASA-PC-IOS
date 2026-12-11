@@ -90,6 +90,7 @@ struct GameDetailView: View {
             }
             .buttonStyle(.borderedProminent)
             .disabled(!entry.playable)
+            .accessibilityIdentifier("play")
             if let blocker = entry.blocker {
                 Label {
                     Text(blocker).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)

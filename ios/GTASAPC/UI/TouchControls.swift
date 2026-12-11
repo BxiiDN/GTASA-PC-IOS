@@ -40,6 +40,7 @@ struct TouchControls: View {
                 let bx = leftStick ? geo.size.width - 90 * settings.controlScale : 90 * settings.controlScale
                 let by = geo.size.height - 90 * settings.controlScale
                 holdButton(symbol: "scope", size: 84, active: firing)
+                    .accessibilityIdentifier("fire")
                     .position(x: bx, y: by)
                     .gesture(DragGesture(minimumDistance: 0)
                         .onChanged { _ in if !firing { firing = true; input.touchFire = true } }
@@ -56,6 +57,8 @@ struct TouchControls: View {
                         .background(.white.opacity(0.14), in: Circle())
                 }
                 .foregroundStyle(.white)
+                .accessibilityIdentifier("pause")
+                .accessibilityLabel("Jeda")
                 .position(x: geo.size.width / 2, y: 28)
             }
             .coordinateSpace(name: "controls")

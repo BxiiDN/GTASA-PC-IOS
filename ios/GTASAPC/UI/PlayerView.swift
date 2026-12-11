@@ -45,11 +45,13 @@ struct PlayerView: View {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("\(session.hud.score)").font(.system(size: 28, weight: .bold, design: .rounded)).monospacedDigit()
+                        .accessibilityIdentifier("score")
                     Text("Terbaik \(session.hud.best)").font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
                 if settings.showFPS {
                     Text(session.perfLine)
+                        .accessibilityIdentifier("perf")
                         .font(.caption2.monospaced())
                         .padding(.horizontal, 8).padding(.vertical, 4)
                         .background(.black.opacity(0.45), in: Capsule())
@@ -75,6 +77,7 @@ struct PlayerView: View {
             VStack(spacing: 12) {
                 if let fault = session.fault {
                     Label("Modul berhenti", systemImage: "exclamationmark.octagon.fill")
+                        .accessibilityIdentifier("fault")
                         .font(.headline).foregroundStyle(Palette.blocked)
                     Text(fault).font(.footnote.monospaced()).multilineTextAlignment(.center).foregroundStyle(.secondary)
                 } else {
@@ -103,6 +106,7 @@ struct PlayerView: View {
                 } label: {
                     Label("Kembali ke pustaka", systemImage: "xmark").frame(maxWidth: .infinity)
                 }.buttonStyle(.bordered)
+                .accessibilityIdentifier("quit")
             }
             .padding(20)
             .frame(maxWidth: 340)

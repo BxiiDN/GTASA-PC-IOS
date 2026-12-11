@@ -23,7 +23,7 @@ final class LogStore: ObservableObject {
     let fileURL: URL
 
     private init() {
-        try? Storage.ensure(Storage.logsDir)
+        _ = try? Storage.ensure(Storage.logsDir)
         fileURL = Storage.logsDir.appendingPathComponent("session.log")
         let previous = Storage.logsDir.appendingPathComponent("previous.log")
         try? FileManager.default.removeItem(at: previous)
