@@ -1,0 +1,2 @@
+perf: 60 FPS · p95 17.2 ms · GPU 0.1 ms · normal
+score after 8 s: 0

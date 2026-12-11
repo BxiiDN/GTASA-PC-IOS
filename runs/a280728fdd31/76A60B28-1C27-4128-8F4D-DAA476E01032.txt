@@ -1,0 +1,57 @@
+Application, 0x100e386c0, pid: 6659, label: 'GTASA PC' <App element pid: 6659>
+  Window (Main), 0x100f4bdc0, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4375046416.3>
+    Other, 0x100f4c110, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4375738720.4>
+      Other, 0x100f4b390, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4373728208.5>
+        Other, 0x100f4ba50, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4375310992.6>
+          Other, 0x100f4c820, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4373822000.7>
+            Other, 0x100f4c480, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4374881712.8>
+              Other, 0x100f4a960, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4373719264.9>
+                Other, 0x100f4cf00, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4376085504.11>
+                  Other, 0x100f4cb80, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4373745808.15>
+                    Other, 0x100f4d290, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4375899216.17>
+                      Other, 0x100f4d630, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4375897216.18>
+                        Other, 0x100f4d9b0, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4376224608.19>
+                          NavigationBar, 0x100f4dd50, {{0.0, 0.0}, {956.0, 44.0}}, identifier: '_TtGC7SwiftUI29PresentationHosting' <AX element pid: 6659, elementOrHash.elementID: 4376201840.20>
+                            Button, 0x100f4a5e0, {{0.0, 0.0}, {172.3, 44.0}}, identifier: 'BackButton', label: 'GTASA PC' <AX element pid: 6659, elementOrHash.elementID: 105553140919616.48>
+                          Other, 0x100f4acb0, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4376225056.21>
+                            Other, 0x100f52240, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4373874608.24>
+                              Other, 0x100f4eec0, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4376239936.49>
+                                Other, 0x100f4eb20, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4687217872.50>
+                                  ScrollView, 0x100f4f240, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4396260864.51>
+                                    Other, 0x100f4f5a0, {{0.0, 44.0}, {894.0, 569.0}} <AX element pid: 6659, elementOrHash.elementID: 4376046736.52>
+                                      StaticText, 0x100f4f8f0, {{166.0, 66.0}, {105.0, 26.3}}, label: 'Neon Drift' <AX element pid: 6659, elementOrHash.elementID: 4687199696.54>
+                                      Image, 0x100f50400, {{96.0, 86.3}, {36.3, 36.3}}, identifier: 'scope', label: 'scope' <AX element pid: 6659, elementOrHash.elementID: 4687199264.55>
+                                      StaticText, 0x100f50750, {{166.0, 98.3}, {302.7, 18.0}}, label: 'Fixture pipeline · x86 PE → AOT C → ARM64' <AX element pid: 6659, elementOrHash.elementID: 4687200256.56>
+                                      StaticText, 0x100f50ac0, {{174.0, 125.3}, {139.7, 14.3}}, label: 'Fixture · bisa dimainkan' <AX element pid: 6659, elementOrHash.elementID: 4687200688.57>
+                                      Button, 0x100f50e00, {{94.0, 178.7}, {768.0, 64.0}}, identifier: 'play', label: 'Main' <AX element pid: 6659, elementOrHash.elementID: 4687203728.58>
+                                        Image, 0x100f51150, {{449.0, 203.3}, {13.3, 15.0}}, identifier: 'play.fill', label: 'Play' <AX element pid: 6659, elementOrHash.elementID: 4687201120.69>
+                                        StaticText, 0x100f514c0, {{94.0, 178.7}, {768.0, 64.0}}, label: 'Main' <AX element pid: 6659, elementOrHash.elementID: 4687203296.70>
+                                      StaticText, 0x100e36f90, {{94.0, 263.0}, {74.0, 18.0}}, label: 'Tahap port' <AX element pid: 6659, elementOrHash.elementID: 4687205696.59>
+                                      StaticText, 0x100e34410, {{691.0, 263.0}, {171.0, 18.0}}, label: 'Build tanpa tanda tangan' <AX element pid: 6659, elementOrHash.elementID: 4687206128.60>
+                                      StaticText, 0x100e39bc0, {{94.0, 291.0}, {88.0, 18.0}}, label: 'Modul native' <AX element pid: 6659, elementOrHash.elementID: 4687207232.61>
+                                      StaticText, 0x100e39ce0, {{697.3, 291.0}, {164.7, 18.0}}, label: 'terhubung (AOT arm64)' <AX element pid: 6659, elementOrHash.elementID: 4687207664.62>
+                                      Button, 0x100e39e00, {{78.0, 339.0}, {800.0, 52.3}}, label: 'Simpanan, 0' <AX element pid: 6659, elementOrHash.elementID: 4687212512.63>
+                                        Image, 0x100e39f20, {{96.0, 358.0}, {19.7, 14.3}}, identifier: 'externaldrive', label: 'externaldrive' <AX element pid: 6659, elementOrHash.elementID: 4687208768.71>
+                                        StaticText, 0x100e3a040, {{96.0, 355.0}, {105.3, 20.3}}, label: 'Simpanan' <AX element pid: 6659, elementOrHash.elementID: 4687209872.72>
+                                        StaticText, 0x100e3a160, {{834.0, 355.0}, {10.3, 20.3}}, label: '0' <AX element pid: 6659, elementOrHash.elementID: 4687210976.73>
+                                        Image, 0x100e3a280, {{854.7, 359.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Forward' <AX element pid: 6659, elementOrHash.elementID: 4687211408.74>
+                                      StaticText, 0x100e3a3a0, {{94.0, 421.3}, {98.3, 15.7}}, label: 'Catatan port' <AX element pid: 6659, elementOrHash.elementID: 4687213408.64>
+                                      StaticText, 0x100e3a4c0, {{94.0, 447.0}, {767.7, 38.0}}, label: 'Game kecil orisinal yang dikompilasi menjadi DLL Windows 32-bit, lalu diterjemahkan ahead-of-time oleh x86lift dan dikompilasi Apple clang untuk arm64.' <AX element pid: 6659, elementOrHash.elementID: 4687213840.65>
+                                      StaticText, 0x100e3a5e0, {{94.0, 495.0}, {762.0, 38.0}}, label: 'Dipakai untuk menguji jalur lengkap: lifter, runtime memori tamu, Metal, audio, sentuh, gamepad dan simpanan. Ini bukan kode GTA.' <AX element pid: 6659, elementOrHash.elementID: 4687214496.66>
+                                      StaticText, 0x100e3a700, {{94.0, 543.0}, {751.0, 38.0}}, label: 'Terjemahan diverifikasi di host dengan diff test (100.000 tick identik dengan build native). Hasil di iPhone fisik belum tercatat; catat di Diagnostik setelah dicoba.' <AX element pid: 6659, elementOrHash.elementID: 4687214928.67>
+                                    Other, 0x100e3a820, {{923.0, 44.0}, {30.0, 326.0}}, label: 'Vertical scroll bar, 2 pages', value: 0% <AX element pid: 6659, elementOrHash.elementID: 4374075872.53>
+                                      Other, 0x100e3a940, {{950.0, 47.0}, {3.0, 206.0}} <AX element pid: 6659, elementOrHash.elementID: 4374076336.68>
+                                    Other, 0x100e3aa60, {{923.0, 44.0}, {30.0, 326.0}}, label: 'Vertical scroll bar, 2 pages', value: 0% <AX element pid: 6659, elementOrHash.elementID: 4374075872.53>
+                                      Other, 0x100e3ab80, {{950.0, 47.0}, {3.0, 206.0}} <AX element pid: 6659, elementOrHash.elementID: 4374076336.68>
+              TabBar, 0x100e3aca0, {{0.0, 370.0}, {956.0, 70.0}}, label: 'Tab Bar' <AX element pid: 6659, elementOrHash.elementID: 4374863488.10>
+                Button, 0x100e3adc0, {{91.0, 371.0}, {255.0, 48.0}}, identifier: 'square.grid.2x2', label: 'Pustaka', Selected <AX element pid: 6659, elementOrHash.elementID: 4687226336.75>
+                  Image, 0x100e3aee0, {{178.0, 382.3}, {27.0, 25.0}}, identifier: 'square.grid.2x2.fill', label: 'grid 2x2' <AX element pid: 6659, elementOrHash.elementID: 4687230192.78>
+                Button, 0x100e3b000, {{350.0, 371.0}, {279.0, 48.0}}, identifier: 'slider.horizontal.3', label: 'Pengaturan' <AX element pid: 6659, elementOrHash.elementID: 4687231760.76>
+                Button, 0x100e3b120, {{633.0, 371.0}, {232.0, 48.0}}, identifier: 'text.alignleft', label: 'Log' <AX element pid: 6659, elementOrHash.elementID: 4687286912.77>
+    Other, 0x100e3b240, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4687236656.79>
+      Other, 0x100e3b360, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4687235744.80>
+        Other, 0x100e3b480, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4687332944.81>
+          Other, 0x100e3b5a0, {{0.0, 0.0}, {956.0, 440.0}} <AX element pid: 6659, elementOrHash.elementID: 4374006688.82>
+          StaticText, 0x100e3b6c0, {{86.0, 12.0}, {18.7, 33.7}}, identifier: 'score', label: '0' <AX element pid: 6659, elementOrHash.elementID: 4374765392.83>
+          StaticText, 0x100e3b7e0, {{86.0, 47.7}, {52.3, 14.3}}, label: 'Terbaik 0' <AX element pid: 6659, elementOrHash.elementID: 4375519360.84>
+          StaticText, 0x100e3b900, {{576.3, 16.0}, {285.7, 13.3}}, identifier: 'perf', label: '56 FPS · p95 18.3 ms · GPU 0.0 ms · normal' <AX element pid: 6659, elementOrHash.elementID: 4687219072.85>
