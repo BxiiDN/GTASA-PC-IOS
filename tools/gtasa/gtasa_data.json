@@ -1,0 +1,20 @@
+{
+  "id": "gtasa-pc",
+  "title": "Grand Theft Auto: San Andreas (PC)",
+  "note": "Presence check for a user-owned PC install. File names only; this list does not identify or verify a game version. Executables are never imported to the device.",
+  "required_files": [
+    "models/gta3.img",
+    "models/gta_int.img",
+    "data/gta.dat",
+    "data/default.dat",
+    "data/default.ide",
+    "data/handling.cfg",
+    "data/timecyc.dat",
+    "anim/ped.ifp",
+    "text/american.gxt"
+  ],
+  "required_dirs": ["audio/CONFIG", "audio/SFX", "audio/streams"],
+  "excluded_extensions": [".exe", ".dll", ".asi", ".cleo", ".cs", ".bat", ".cmd", ".ps1", ".sh", ".lnk", ".scr", ".com", ".msi", ".sys"],
+  "max_total_bytes": 12000000000,
+  "max_files": 20000
+}

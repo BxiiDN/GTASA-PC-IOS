@@ -1,0 +1,14 @@
+build/
+*.xcodeproj/
+DerivedData/
+*.ipa
+*.xcarchive
+__pycache__/
+.DS_Store
+# never commit game files or signing material
+*.img
+*.gxt
+*.ifp
+*.p12
+*.mobileprovision
+gta_sa.exe
