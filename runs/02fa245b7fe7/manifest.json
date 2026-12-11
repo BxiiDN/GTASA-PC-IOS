@@ -1,0 +1,110 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "99B8FA4D-1C76-40D7-89AA-3B8097F281DE",
+        "deviceName" : "iPhone 16 Pro Max",
+        "exportedFileName" : "95EDCC2D-075B-4C65-BA9B-CEB96DAAC7B9.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "notes--[LauncherUITests test1_LibraryAndBlockedTitle]_0_B69CA064-936E-4591-83F7-8D85CBE68560.txt",
+        "timestamp" : 1796964147.258
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "99B8FA4D-1C76-40D7-89AA-3B8097F281DE",
+        "deviceName" : "iPhone 16 Pro Max",
+        "exportedFileName" : "329B7900-813B-42C2-A3E2-A56EA31E0B7A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "02-gtasa-detail_0_22CE0EE9-D407-4C28-993D-E16D1800F0E9.png",
+        "timestamp" : 1796964147.256
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "99B8FA4D-1C76-40D7-89AA-3B8097F281DE",
+        "deviceName" : "iPhone 16 Pro Max",
+        "exportedFileName" : "ABEC3EF6-26C3-4463-8A1D-9BD4C03507D8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "01-library_0_D3D2F43B-B3B0-4DE6-9183-110ECE2C08A9.png",
+        "timestamp" : 1796964144.166
+      }
+    ],
+    "testIdentifier" : "LauncherUITests/test1_LibraryAndBlockedTitle()",
+    "testIdentifierURL" : "test://com.apple.xcode/GTASAPC/GTASAPCUITests/LauncherUITests/test1_LibraryAndBlockedTitle"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "99B8FA4D-1C76-40D7-89AA-3B8097F281DE",
+        "deviceName" : "iPhone 16 Pro Max",
+        "exportedFileName" : "517500AF-D447-4BA8-886E-80449E0A3A14.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "notes--[LauncherUITests test2_FixtureRunsTranslatedModule]_0_715C995B-103D-4B89-A09E-A4610BEC70CE.txt",
+        "timestamp" : 1796964187.388
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "99B8FA4D-1C76-40D7-89AA-3B8097F281DE",
+        "deviceName" : "iPhone 16 Pro Max",
+        "exportedFileName" : "4DB6D199-21CD-4FA9-94F6-4FFC92A738BE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "05-pause-menu_0_23A60F18-FAC8-41D4-A970-D0CFA267E69E.png",
+        "timestamp" : 1796964186.113
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "99B8FA4D-1C76-40D7-89AA-3B8097F281DE",
+        "deviceName" : "iPhone 16 Pro Max",
+        "exportedFileName" : "C1F41900-9BD3-490E-9321-02169F366567.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "04-fixture-gameplay_0_4F0E206C-8CA3-43DC-ABF4-7DEE547DD000.png",
+        "timestamp" : 1796964184.218
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "99B8FA4D-1C76-40D7-89AA-3B8097F281DE",
+        "deviceName" : "iPhone 16 Pro Max",
+        "exportedFileName" : "A1705667-7A9E-4000-9032-373A14690F22.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "03-fixture-detail_0_B5A101BC-869A-4FE1-AA83-D6F3404AE74F.png",
+        "timestamp" : 1796964170.849
+      }
+    ],
+    "testIdentifier" : "LauncherUITests/test2_FixtureRunsTranslatedModule()",
+    "testIdentifierURL" : "test://com.apple.xcode/GTASAPC/GTASAPCUITests/LauncherUITests/test2_FixtureRunsTranslatedModule"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "99B8FA4D-1C76-40D7-89AA-3B8097F281DE",
+        "deviceName" : "iPhone 16 Pro Max",
+        "exportedFileName" : "FA05CD7F-4AE6-4E7F-B192-1BE277738795.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "notes--[LauncherUITests test3_SettingsAndLogs]_0_BC9CB733-5A3C-40C6-B714-EEE79FFB0F49.txt",
+        "timestamp" : 1796964200.852
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "99B8FA4D-1C76-40D7-89AA-3B8097F281DE",
+        "deviceName" : "iPhone 16 Pro Max",
+        "exportedFileName" : "FA571158-1B5C-4CCA-9333-FD8A96B26E0A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "07-logs_0_72722CAF-CC9E-48CD-B5A9-787080BC677C.png",
+        "timestamp" : 1796964200.85
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "99B8FA4D-1C76-40D7-89AA-3B8097F281DE",
+        "deviceName" : "iPhone 16 Pro Max",
+        "exportedFileName" : "07391CAE-2D4E-4E09-9D0B-65E1A6857290.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "06-settings_0_09487BCA-268F-4985-BEAB-455DDA46DA19.png",
+        "timestamp" : 1796964198.918
+      }
+    ],
+    "testIdentifier" : "LauncherUITests/test3_SettingsAndLogs()",
+    "testIdentifierURL" : "test://com.apple.xcode/GTASAPC/GTASAPCUITests/LauncherUITests/test3_SettingsAndLogs"
+  }
+]
