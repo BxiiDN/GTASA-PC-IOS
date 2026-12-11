@@ -1,0 +1,4 @@
+perf: 60 FPS · p95 17.2 ms · GPU 0.1 ms · normal
+debug: drawable 2868x1320 · bounds 956x440 · quads 20 · ticks 555 · pad Gamepad
+touch controls present: true
+score after 8 s: 14
