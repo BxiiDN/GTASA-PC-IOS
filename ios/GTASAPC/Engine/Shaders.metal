@@ -60,15 +60,15 @@ fragment float4 backdrop_fragment(BOut in [[stage_in]], constant Uniforms &u [[b
     float2 px = float2(in.uv.x * u.viewport.x, (1.0 - in.uv.y) * u.viewport.y);
     float2 w = (px - u.letterbox.xy) / u.letterbox.zw;
     bool inside = all(w >= 0.0) && all(w <= 1.0);
-    float3 top = float3(0.035, 0.045, 0.075), bottom = float3(0.07, 0.06, 0.11);
+    float3 top = float3(0.010, 0.013, 0.026), bottom = float3(0.026, 0.018, 0.042);
     float3 col = mix(top, bottom, saturate(w.y));
     if (inside) {
         float2 g = w * u.worldSize + float2(u.time * 90.0, 0);
         float2 cell = abs(fract(g / 40.0) - 0.5);
         float line = 1.0 - smoothstep(0.47, 0.5, max(cell.x, cell.y));
-        col += (1.0 - line) * 0.018;
+        col += (1.0 - line) * 0.0045;
     } else {
-        col *= 0.45;
+        col = float3(0.0);
     }
     return float4(col, 1);
 }

@@ -17,6 +17,7 @@
 - **Failures / attempts / root cause:**
   1. Export table parse used 10 fields instead of 11 → fixed.
   2. `shld`/`shrd` unsupported (from 64-bit shifts) → implemented, verified by semantics test.
-  3. Simulator run 1: HUD + 56–60 FPS, but no quads visible and touch overlay absent → diagnostics added (see next run notes).
+  3. Simulator run 1: HUD + 56–60 FPS, but no quads visible and touch overlay absent. Diagnostics showed drawable `inf×inf` (scale taken from MTKView.contentScaleFactor) and a virtual "Gamepad" reported by the simulator. Fixed: scale from screen.nativeScale with finite/size guards; overlay hides only after real pad input.
+  4. Simulator run 3: drawable 2868×1320, 20 quads, 555 ticks, score 14 with touch fire held, pause/quit OK. All 3 UI tests pass.
 - **Measurements:** Apple Silicon runner, fixture: native 143 ns/tick, translated 414 ns/tick (≈2.9×). Simulator frame pacing is not device evidence.
 - **Next independent action / blockers:** obtain `gta_sa.exe` (user-owned) and run `tools/gtasa/check_install.py`; add x87/SSE lifting; vtable target recovery; D3D9→Metal adapter; install signed build on a physical iPhone and record a session.

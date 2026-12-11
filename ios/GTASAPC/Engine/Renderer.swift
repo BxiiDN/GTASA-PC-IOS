@@ -95,6 +95,10 @@ final class Renderer {
         enc.setFragmentBytes(&u, length: MemoryLayout<Uniforms>.stride, index: 1)
         enc.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
         if count > 0 {
+            // world content never draws into the pillarbox/letterbox bars
+            let sx = max(0, Int(box.minX.rounded(.up))), sy = max(0, Int(box.minY.rounded(.up)))
+            let sw = min(Int(size.width) - sx, Int(box.width.rounded(.down))), sh = min(Int(size.height) - sy, Int(box.height.rounded(.down)))
+            if sw > 0 && sh > 0 { enc.setScissorRect(MTLScissorRect(x: sx, y: sy, width: sw, height: sh)) }
             enc.setRenderPipelineState(quadPipeline)
             enc.setVertexBuffer(buffer, offset: 0, index: 0)
             enc.setVertexBytes(&u, length: MemoryLayout<Uniforms>.stride, index: 1)

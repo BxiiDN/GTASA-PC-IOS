@@ -15,6 +15,8 @@ Lihat `recomp/COMPATIBILITY-GTASA.md`.
 - Fixture Neon Drift: game orisinal dari DLL Windows 32-bit yang diterjemahkan AOT ke C dan dikompilasi untuk arm64. Renderer Metal, audio AVAudioEngine, kontrol sentuh, gamepad Bluetooth dan keyboard.
 - Diff test di Apple Silicon: 100.000 tick identik dengan build native; 13 fungsi semantik instruksi lulus.
 
+- iOS Simulator (XCUITest): Neon Drift berjalan dengan modul terjemahan, Metal menggambar, kontrol sentuh dan menu jeda berfungsi. Screenshot di branch `ci-evidence`.
+
 ### Belum diverifikasi
 - Instalasi dan jalannya aplikasi di iPhone fisik (belum ada log perangkat).
 - Export IPA bertanda tangan (belum ada secret signing di repository).

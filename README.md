@@ -50,6 +50,12 @@ diperlakukan sebagai data: `.exe`, `.dll`, `.asi` dan skrip dilewati saat impor.
 - Xcode 16.4, iOS SDK 18.5: arsip Release untuk `generic/platform=iOS`, executable
   Mach-O arm64, platform iOS, minimum iOS 17.0.
 
+- iOS Simulator (iPhone 16 Pro Max, iOS 18.5) lewat XCUITest: pustaka tampil, tombol Main
+  GTA SA nonaktif, Neon Drift berjalan dengan modul hasil terjemahan (≈555 tick, 20 quad per
+  frame, sekitar 60 FPS, skor naik saat tombol tembak ditahan), menu jeda dan keluar berfungsi.
+  Screenshot dan catatan ada di branch [`ci-evidence`](../../tree/ci-evidence). Ini bukti simulator,
+  bukan bukti perangkat.
+
 Yang **belum** tercatat: instalasi dan jalannya aplikasi di iPhone fisik.
 
 ## Build

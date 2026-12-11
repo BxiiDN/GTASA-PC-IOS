@@ -41,19 +41,11 @@ struct PlayerView: View {
     private var hud: some View {
         VStack {
             HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 2) {
+                Spacer()
+                VStack(alignment: .trailing, spacing: 2) {
                     Text("\(session.hud.score)").font(.system(size: 28, weight: .bold, design: .rounded)).monospacedDigit()
                         .accessibilityIdentifier("score")
                     Text("Terbaik \(session.hud.best)").font(.caption).foregroundStyle(.secondary)
-                }
-                Spacer()
-                if settings.showFPS {
-                    Text(session.perfLine)
-                        .accessibilityIdentifier("perf")
-                        .accessibilityValue(session.debugLine)
-                        .font(.caption2.monospaced())
-                        .padding(.horizontal, 8).padding(.vertical, 4)
-                        .background(.black.opacity(0.45), in: Capsule())
                 }
             }
             Spacer()
@@ -64,9 +56,18 @@ struct PlayerView: View {
                     .background(.ultraThinMaterial, in: Capsule())
                     .padding(.bottom, 90)
             }
+            if settings.showFPS {
+                Text(session.perfLine)
+                    .accessibilityIdentifier("perf")
+                    .accessibilityValue(session.debugLine)
+                    .font(.caption2.monospaced())
+                    .foregroundStyle(.white.opacity(0.8))
+                    .padding(.horizontal, 8).padding(.vertical, 4)
+                    .background(.black.opacity(0.45), in: Capsule())
+            }
         }
         .padding(.horizontal, 24)
-        .padding(.top, 12)
+        .padding(.vertical, 12)
         .allowsHitTesting(false)
     }
 
